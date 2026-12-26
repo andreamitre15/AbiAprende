@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from '../../components/Header/Header';
 import { palabras } from '../../data/palabras.js';
+import { hablar } from '../../voz.js';
 import styles from './Palabras.module.css';
 
 export default function Palabras() {
@@ -17,7 +18,7 @@ export default function Palabras() {
               key={p.palabra}
               className={styles.card}
               style={{ animationDelay: `${i * 0.04}s` }}
-              onClick={() => setActiva(activa === i ? null : i)}
+              onClick={() => { hablar(p.palabra); setActiva(activa === i ? null : i); }}
             >
               <span className={styles.emoji}>{p.emoji}</span>
               {activa === i ? (

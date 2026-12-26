@@ -3,6 +3,7 @@ import Header from '../../components/Header/Header';
 import RewardModal from '../../components/RewardModal/RewardModal';
 import { useProgress } from '../../context/ProgressContext';
 import { palabras } from '../../data/palabras.js';
+import { leerNivel } from '../../nivel.js';
 import styles from './Escribir.module.css';
 
 function normalizar(str) {
@@ -55,7 +56,8 @@ export default function Escribir() {
 
         <div className={styles.tarjeta}>
           <span className={styles.emoji}>{palabra.emoji}</span>
-          <p className={styles.pista}>Empieza con: <strong>{palabra.palabra[0]}</strong></p>
+          {leerNivel() === 1 && <p className={styles.pista}>Empieza con: <strong>{palabra.palabra[0]}</strong></p>}
+          {leerNivel() === 2 && <p className={styles.pista}>Tiene {palabra.palabra.length} letras</p>}
         </div>
 
         <div className={styles.inputWrap}>

@@ -202,3 +202,51 @@ img {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
+
+/* ===== Diseño nuevo ===== */
+#root > div {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ffd6ec, #e3d4ff, #cdeeff, #fff3c4);
+  background-size: 300% 300%;
+  animation: cielo 18s ease infinite alternate;
+}
+@keyframes cielo { to { background-position: 100% 100%; } }
+#root main button {
+  border-radius: 24px;
+  box-shadow: 0 6px 0 rgba(90, 50, 120, 0.22), 0 10px 20px rgba(90, 50, 120, 0.15);
+  transition: transform 0.15s;
+}
+#root main button:hover { transform: translateY(-3px) scale(1.04); }
+#root main button:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(90, 50, 120, 0.22); }
+.niveles { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 12px 0 20px; }
+.niveles button { padding: 12px 18px; font: 1.1rem var(--font-title); background: #fff; color: #555; }
+.niveles button.activo { background: #a93d85; color: #fff; }
+@media (prefers-reduced-motion: reduce) { #root > div { animation: none; } }
+
+.juego { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; text-align: center; }
+.consigna { font: 1.5rem var(--font-title); }
+.muestra { font-size: 2.5rem; }
+.fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ficha { min-width: 64px; min-height: 64px; padding: 8px 14px; font: 1.8rem var(--font-title); background: #fff; color: #333; }
+.ficha:disabled { opacity: 0.4; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 420px; }
+.caja { background: #fff; border-radius: 16px; padding: 12px; font-size: 1.6rem; overflow-wrap: anywhere; min-width: 0; }
+.tablero { display: grid; gap: 4px; width: min(100%, 360px); }
+.tablero div { aspect-ratio: 1; background: #fff; border-radius: 10px; display: grid; place-items: center; font-size: 1.8rem; }
+.filas { display: grid; grid-template-columns: repeat(10, 1fr); font-size: min(1.6rem, 6vw); gap: 4px; }
+
+.princesa { width: 150px; height: 165px; display: block; margin: 0 auto; }
+.btnEscuchar {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 96px; height: 96px; border-radius: 50%; border: 5px solid #fff;
+  background: #7b3fe4; color: #fff; font: 1rem var(--font-title);
+  box-shadow: 0 6px 18px rgba(60, 20, 120, 0.45);
+  animation: latido 1.8s ease-in-out infinite;
+}
+.btnEscuchar span { font-size: 2.4rem; line-height: 1; }
+@keyframes latido { 50% { transform: scale(1.12); } }
+#root main { padding-bottom: 130px; }
+@media (prefers-reduced-motion: reduce) { .btnEscuchar { animation: none; } }
+.princesa { width: 180px; height: 180px; object-fit: cover; object-position: top; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 5px #ffd33d, 0 8px 20px rgba(90, 50, 120, 0.3); }
+.princesa { width: auto; height: 220px; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 8px 12px rgba(90, 50, 120, 0.3)); }

@@ -3,6 +3,7 @@ import Header from '../../components/Header/Header';
 import RewardModal from '../../components/RewardModal/RewardModal';
 import { useProgress } from '../../context/ProgressContext';
 import { memoriaAnimales, memoriaLetras, memoriaNumeros } from '../../data/memoria.js';
+import { leerNivel } from '../../nivel.js';
 import styles from './Memoria.module.css';
 
 const MODOS = [
@@ -26,8 +27,9 @@ export default function Memoria() {
   const { ganarEstrellas } = useProgress();
 
   const iniciarJuego = (m) => {
-    setModo(m);
-    setCartas(crearBaraja(m.datos));
+    const datos = m.datos.slice(0, [8, 10, 14][leerNivel() - 1]); // pares
+    setModo({ ...m, datos, todos: m.datos });
+    setCartas(crearBaraja(datos));
     setVolteadas([]);
     setEmparejadas([]);
     setBloqueado(false);
@@ -109,7 +111,7 @@ export default function Memoria() {
         <RewardModal
           mensaje="¡Encontraste todos los pares! ¡Eres increíble! 🧩"
           estrellas={3}
-          onClose={() => iniciarJuego(modo)}
+          onClose={() => iniciarJuego({ ...modo, datos: modo.todos })}
         />
       )}
     </div>

@@ -7,6 +7,12 @@ export const memoriaAnimales = [
   { id: "a6", valor: "🦒", label: "Jirafa" },
   { id: "a7", valor: "🐻", label: "Oso" },
   { id: "a8", valor: "🦆", label: "Pato" },
+  { id: "a9", valor: "🐢", label: "Tortuga" },
+  { id: "a10", valor: "🦊", label: "Zorro" },
+  { id: "a11", valor: "🐷", label: "Cerdo" },
+  { id: "a12", valor: "🐮", label: "Vaca" },
+  { id: "a13", valor: "🐵", label: "Mono" },
+  { id: "a14", valor: "🦁", label: "León" },
 ];
 
 export const memoriaLetras = [
@@ -18,6 +24,12 @@ export const memoriaLetras = [
   { id: "l6", valor: "M", label: "M" },
   { id: "l7", valor: "S", label: "S" },
   { id: "l8", valor: "P", label: "P" },
+  { id: "l9", valor: "R", label: "R" },
+  { id: "l10", valor: "T", label: "T" },
+  { id: "l11", valor: "F", label: "F" },
+  { id: "l12", valor: "L", label: "L" },
+  { id: "l13", valor: "N", label: "N" },
+  { id: "l14", valor: "O", label: "O" },
 ];
 
 export const memoriaNumeros = [
@@ -29,4 +41,10 @@ export const memoriaNumeros = [
   { id: "n6", valor: "6", label: "6" },
   { id: "n7", valor: "7", label: "7" },
   { id: "n8", valor: "8", label: "8" },
+  { id: "n9", valor: "9", label: "9" },
+  { id: "n10", valor: "10", label: "10" },
+  { id: "n11", valor: "11", label: "11" },
+  { id: "n12", valor: "12", label: "12" },
+  { id: "n13", valor: "13", label: "13" },
+  { id: "n14", valor: "14", label: "14" },
 ];

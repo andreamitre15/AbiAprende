@@ -3,20 +3,25 @@ import Header from '../../components/Header/Header';
 import RewardModal from '../../components/RewardModal/RewardModal';
 import { useProgress } from '../../context/ProgressContext';
 import { numeros } from '../../data/numeros.js';
+import { leerNivel } from '../../nivel.js';
 import styles from './Numeros.module.css';
 
-function generarOpciones(correcto) {
-  const set = new Set([correcto]);
-  while (set.size < 3) {
-    set.add(Math.floor(Math.random() * 10) + 1);
-  }
-  return [...set].sort(() => Math.random() - 0.5);
+const azar = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+
+// Fácil: contar hasta 20. Medio: hasta 40. Difícil: sumar.
+function generarReto(numero) {
+  const nivel = leerNivel();
+  const a = nivel === 1 ? azar(1, 20) : nivel === 2 ? azar(21, 40) : azar(2, 9);
+  const b = nivel === 3 ? azar(2, 9) : 0;
+  const set = new Set([a + b]);
+  while (set.size < nivel + 2) set.add(Math.max(1, a + b + azar(-4, 4)));
+  return { a, b, total: a + b, opciones: [...set].sort(() => Math.random() - 0.5) };
 }
 
 export default function Numeros() {
   const [vista, setVista] = useState('grid'); // grid | detalle | actividad
   const [seleccionado, setSeleccionado] = useState(null);
-  const [opciones, setOpciones] = useState([]);
+  const [reto, setReto] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const { ganarEstrellas } = useProgress();
@@ -28,13 +33,14 @@ export default function Numeros() {
 
   const iniciarActividad = (i) => {
     setSeleccionado(i);
-    setOpciones(generarOpciones(numeros[i].numero));
+    setReto(generarReto(numeros[i].numero));
     setFeedback(null);
     setVista('actividad');
   };
 
   const responder = (opcion) => {
-    const correcto = opcion === numeros[seleccionado].numero;
+    const correcto = opcion === reto.total;
+    if (!correcto) setTimeout(() => setFeedback(null), 900);
     setFeedback(correcto ? 'correcto' : 'incorrecto');
     if (correcto) {
       ganarEstrellas(1);
@@ -76,17 +82,21 @@ export default function Numeros() {
       <div className={styles.page}>
         <Header titulo="Números" />
         <div className={styles.actividad}>
-          <p className={styles.pregunta}>¿Cuántos {n.emoji} hay?</p>
-          <div className={styles.emojisWrap}>
-            {Array.from({ length: n.numero }).map((_, i) => (
+          <p className={styles.pregunta}>{reto.b ? '¿Cuánto es en total?' : `¿Cuántos ${n.emoji} hay?`}</p>
+          <div className={reto.b ? styles.emojisWrap : 'filas'}>
+            {Array.from({ length: reto.a }).map((_, i) => (
               <span key={i} className={styles.emojiItem}>{n.emoji}</span>
+            ))}
+            {reto.b > 0 && <span className={styles.emojiItem}>➕</span>}
+            {Array.from({ length: reto.b }).map((_, i) => (
+              <span key={'b' + i} className={styles.emojiItem}>{n.emoji}</span>
             ))}
           </div>
           <div className={styles.opciones}>
-            {opciones.map((op) => (
+            {reto.opciones.map((op) => (
               <button
                 key={op}
-                className={`${styles.opcion} ${feedback ? (op === n.numero ? styles.opcionCorrecta : styles.opcionWrong) : ''}`}
+                className={`${styles.opcion} ${feedback === 'correcto' && op === reto.total ? styles.opcionCorrecta : ''}`}
                 onClick={() => !feedback && responder(op)}
               >
                 {op}

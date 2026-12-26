@@ -8,6 +8,15 @@ export default function Header({ titulo }) {
   const { estrellas } = useProgress();
   const isHome = location.pathname === '/';
 
+  const leer = () => {
+    const el = document.querySelector('#root p') || document.querySelector('h1');
+    const texto = el.dataset.voz || el.textContent.replace(/\p{Extended_Pictographic}/gu, '');
+    const voz = new SpeechSynthesisUtterance(texto);
+    voz.lang = 'es-AR';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voz);
+  };
+
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -22,6 +31,7 @@ export default function Header({ titulo }) {
       <h1 className={styles.titulo}>{titulo || 'Abi Aprende'}</h1>
 
       <div className={styles.right}>
+        <button className="btnEscuchar" onClick={leer}><span>🔊</span>Escuchar</button>
         <span className={styles.stars}>⭐ {estrellas}</span>
       </div>
     </header>

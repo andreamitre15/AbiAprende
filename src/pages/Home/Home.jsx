@@ -1,5 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import Header from '../../components/Header/Header';
+import { useState } from 'react';
+import { leerNivel, guardarNivel } from '../../nivel.js';
+import Princesa from '../../components/Princesa';
 import styles from './Home.module.css';
 
 const modulos = [
@@ -8,9 +11,13 @@ const modulos = [
   { ruta: '/escribir',    emoji: '✏️', titulo: 'Escribir',       color: '#45B7D1', bg: '#E5F4FA' },
   { ruta: '/trazado',     emoji: '✍️', titulo: 'Trazado',        color: '#DDA0DD', bg: '#F5E5F5' },
   { ruta: '/numeros',     emoji: '🔢', titulo: 'Números',        color: '#F7DC6F', bg: '#FEFAE5' },
-  { ruta: '/colores',     emoji: '🎨', titulo: 'Colores',        color: '#96CEB4', bg: '#EAF7F0' },
-  { ruta: '/formas',      emoji: '🔷', titulo: 'Formas',         color: '#AED6F1', bg: '#EAF4FB' },
   { ruta: '/memoria',     emoji: '🧩', titulo: 'Memoria',        color: '#FAD7A0', bg: '#FEF5E7' },
+  { ruta: '/camino', emoji: '🦄', titulo: 'Camino', color: '#a93d85', bg: '#fff' },
+  { ruta: '/patrones', emoji: '🔁', titulo: '¿Qué sigue?', color: '#a93d85', bg: '#fff' },
+  { ruta: '/silabas', emoji: '🧱', titulo: 'Sílabas', color: '#a93d85', bg: '#fff' },
+  { ruta: '/sonidos', emoji: '👂', titulo: 'Sonidos', color: '#a93d85', bg: '#fff' },
+  { ruta: '/comparar', emoji: '⚖️', titulo: 'Más o menos', color: '#a93d85', bg: '#fff' },
+  { ruta: '/intruso', emoji: '🕵️', titulo: 'Intruso', color: '#a93d85', bg: '#fff' },
   { ruta: '/recompensas', emoji: '⭐', titulo: 'Recompensas',    color: '#FFD700', bg: '#FFFBE5' },
 ];
 
@@ -22,6 +29,8 @@ const frases = [
 
 export default function Home() {
   const navigate = useNavigate();
+  const [nivel, setNivel] = useState(leerNivel);
+  const elegir = (n) => { guardarNivel(n); setNivel(n); };
   const frase = frases[Math.floor(Date.now() / 10000) % frases.length];
 
   return (
@@ -29,9 +38,17 @@ export default function Home() {
       <Header />
       <main className={styles.main}>
         <div className={styles.bienvenida}>
-          <div className={styles.princesa}>👸</div>
+          <Princesa />
           <h2 className={styles.frase}>{frase}</h2>
           <p className={styles.subtitulo}>¿Qué quieres aprender hoy?</p>
+        </div>
+
+        <div className="niveles">
+          {['🐣 Fácil', '🦊 Medio', '🦄 Difícil'].map((texto, i) => (
+            <button key={texto} className={nivel === i + 1 ? 'activo' : ''} onClick={() => elegir(i + 1)}>
+              {texto}
+            </button>
+          ))}
         </div>
 
         <div className={styles.grid}>
